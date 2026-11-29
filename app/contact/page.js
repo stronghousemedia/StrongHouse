@@ -3,7 +3,7 @@ import FormCard from '@/components/FormCard';
 import { site } from '@/lib/content';
 export const metadata = { title: 'Contact' };
 export default function Contact() {
-  const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(site.address);
+  const map = site.mapUrl || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(site.address);
   return (<><PageHero tag="Contact" title="Plan your visit">We would love to meet you.</PageHero>
     <div className="wrap two"><FormCard type="contact" phone={site.phone} />
       <div style={{ display: 'grid', gap: 20 }}>
