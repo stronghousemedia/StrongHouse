@@ -4,7 +4,9 @@ export default function LeaderCard({ l }) {
   return (
     <div className="card leader">
       <div className="lphoto">{l.photo ? <img src={l.photo} alt={l.name} /> : initials(l.name)}</div>
-      <div className="meta">{l.role}</div><h3>{l.name}</h3><p>{l.bio}</p>
+      {l.role ? <div className="meta">{l.role}</div> : null}
+      <h3>{l.name}</h3>
+      {l.bio ? <p>{l.bio}</p> : null}
     </div>
   );
 }
