@@ -173,3 +173,11 @@ footer.sf .sfcols a.sfsoc:hover{color:#9db8ff}
 .leader{text-align:center}
 .lphoto{width:120px;height:120px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;margin:0 auto 14px;font:800 32px var(--sans);overflow:hidden}
 .lphoto img{width:100%;height:100%;object-fit:cover}
+
+.mpoint{margin:0 0 10px;color:var(--ink)}
+.decl{text-align:center;max-width:720px}
+.decl p{color:#fff;font:italic 400 clamp(17px,2.4vw,21px)/1.5 var(--serif),Georgia,serif;margin:0 0 10px}
+.decl .declend{font:800 clamp(22px,4vw,32px) var(--sans);font-style:normal;text-transform:uppercase;letter-spacing:.04em;margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.chips a{border:1px solid rgba(255,255,255,.6);color:#fff;padding:9px 18px;font:700 11px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.chips a:hover{background:#fff;color:var(--navy)}
