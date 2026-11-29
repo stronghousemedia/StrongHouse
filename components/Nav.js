@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { site } from '@/lib/content';
-const links = [['/about','About'],['/missions','Missions'],['/sermons','Sermons'],['/schedule','Schedule'],['/articles','Articles'],['/contact','Contact']];
+const links = [['/about','About'],['/sermons','Sermons'],['/schedule','Schedule'],['/articles','Articles'],['/contact','Contact']];
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
