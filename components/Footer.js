@@ -22,7 +22,7 @@ export default function Footer() {
             <p>{footerInfo.hours}</p>
           </div>
           <div><div className="sfh">Explore</div>
-            <Link href="/about">About</Link><Link href="/sermons">Sermons</Link><Link href="/articles">Articles</Link><Link href="/resources">Resources</Link></div>
+            <Link href="/about">About</Link><Link href="/sermons">Sermons</Link><Link href="/articles">Articles</Link><Link href="/resources">Resources</Link><Link href="/gallery">Gallery</Link></div>
           <div><div className="sfh">Take part</div>
             <Link href="/schedule">Schedule</Link><Link href="/give">Giving</Link><Link href="/watch">Watch live</Link><Link href="/new">I&rsquo;m new</Link><Link href="/contact">Contact</Link></div>
           <div><div className="sfh">Follow</div>

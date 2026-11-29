@@ -22,7 +22,7 @@ const ld = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en"><body className={sans.variable + ' ' + serif.variable}>
-      <Nav /><main>{children}</main><Footer />
+      <a href="#main" className="skip">Skip to content</a><Nav /><main id="main">{children}</main><Footer />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
     </body></html>
   );

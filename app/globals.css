@@ -193,3 +193,11 @@ footer.sf .sfcols a.sfsoc:hover{color:#9db8ff}
 .pnames{padding:30px;display:flex;flex-direction:column;justify-content:center;gap:22px}
 .pnames h3{font-size:clamp(18px,2.6vw,26px);margin:4px 0 0}
 @media(max-width:700px){.pcouple{grid-template-columns:1fr}.pnames{padding:22px}}
+
+.skip{position:absolute;left:-9999px;top:8px;background:#fff;color:#151A54;padding:10px 16px;font:700 12px var(--sans);z-index:100}
+.skip:focus{left:8px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.gal a{display:block;overflow:hidden;background:var(--line)}
+.gal img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;transition:transform .4s}
+.gal a:hover img{transform:scale(1.05)}
+.read h2{font-size:20px;margin:28px 0 8px}
