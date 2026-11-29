@@ -154,3 +154,9 @@ footer.sf .sfbottom a.sfportal{color:#6d9bff;text-decoration:none}
   .wrap{padding:40px 16px}
   .sc p,.hero p{font-size:16px}
 }
+
+/* ---- Footer socials: even icons, aligned text, same brightness ---- */
+footer.sf .sfcols .sfsoc{display:flex;align-items:center;gap:12px;margin:0 0 12px;font:14px/1.2 var(--serif),Georgia,serif;color:#fff;opacity:1;text-decoration:none}
+footer.sf .sfcols .sfsoc svg{flex:0 0 18px;width:18px;height:18px}
+footer.sf .sfcols .sfsoc.off{opacity:1;cursor:default}
+footer.sf .sfcols a.sfsoc:hover{color:#9db8ff}
