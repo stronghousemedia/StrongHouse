@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import HeroSlider from '@/components/HeroSlider';
+import LeaderCard from '@/components/LeaderCard';
 import { missions, leaders } from '@/lib/content';
 import { passions } from '@/lib/about';
 import { events } from '@/lib/demo';
@@ -25,7 +26,7 @@ export default function Home() {
         {next && <div className="card"><div className="meta">Next event <span className="demo">Sample</span></div><h3>{next.title}</h3><p>{fmt(next.date)} &middot; {next.place}</p><Link href="/schedule" className="btn b">See schedule</Link></div>}
       </div></section>
       <section className="wrap" style={{paddingTop:0}}><h2>Who leads us</h2>
-        <div className="grid">{leaders.map(l => <div className="card" key={l.name}><div className="meta">{l.role}</div><h3>{l.name}</h3></div>)}</div>
+        <div className="grid">{leaders.map(l => <LeaderCard key={l.name} l={l} />)}</div>
         <p style={{marginTop:18}}><Link href="/about" className="btn b">Meet the team</Link></p></section>
       <section className="band"><div className="wrap"><h2>Give</h2><p>Support the work of the house.</p><Link href="/give" className="btn w">Give</Link></div></section>
     </div>

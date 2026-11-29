@@ -17,7 +17,7 @@ export const metadata = {
 const ld = {
   '@context': 'https://schema.org', '@type': 'Church', name: site.name, slogan: site.vision, url: base,
   telephone: site.phone,
-  address: { '@type': 'PostalAddress', streetAddress: 'Akpakpava Road', addressLocality: 'Benin City', addressCountry: 'NG' },
+  address: { '@type': 'PostalAddress', streetAddress: '61 Akpakpava Road', addressLocality: 'Benin City', addressCountry: 'NG' },
 };
 export default function RootLayout({ children }) {
   return (
