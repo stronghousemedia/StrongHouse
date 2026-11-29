@@ -1,5 +1,5 @@
 import PageHero from '@/components/PageHero';
-import LeaderCard from '@/components/LeaderCard';
+import Pastors from '@/components/Pastors';
 import { site, mission, leaders, expect } from '@/lib/content';
 import { vision, missionPoints, passions, declaration, declarationEnd } from '@/lib/about';
 export const metadata = { title: 'About' };
@@ -18,6 +18,6 @@ export default function About() {
     <div className="wrap"><h2>What to expect</h2>
       <div className="grid">{expect.map(x => <div className="card" key={x.title}><h3>{x.title}</h3><p>{x.text}</p></div>)}</div></div>
     <div className="wrap" style={{paddingTop:0}}><h2>Who leads us</h2>
-      <div className="grid">{leaders.map(l => <LeaderCard key={l.name} l={l} />)}</div></div>
+      <Pastors leaders={leaders} /></div>
   </>);
 }

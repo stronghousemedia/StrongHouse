@@ -187,3 +187,9 @@ footer.sf .sfcols a.sfsoc:hover{color:#9db8ff}
 .ythumb .play{position:relative;z-index:1}
 .embed{position:relative;width:100%;aspect-ratio:16/9;background:#000}
 .embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+.pcouple{display:grid;grid-template-columns:1.25fr 1fr;padding:0;overflow:hidden;align-items:stretch}
+.pphoto img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.pnames{padding:30px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.pnames h3{font-size:clamp(18px,2.6vw,26px);margin:4px 0 0}
+@media(max-width:700px){.pcouple{grid-template-columns:1fr}.pnames{padding:22px}}
