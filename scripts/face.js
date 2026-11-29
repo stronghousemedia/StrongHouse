@@ -1,0 +1,21 @@
+﻿const sharp = require('sharp');
+const src = process.argv[2];
+const out = process.argv[3];
+(async () => {
+  const flat = await sharp(src).flatten({ background: '#ffffff' }).png().toBuffer();
+  const meta = await sharp(flat).metadata();
+  console.log('Photo size:', meta.width, 'x', meta.height);
+  const t = await sharp(flat).trim({ background: '#ffffff', threshold: 25 }).toBuffer({ resolveWithObject: true });
+  const left = -(t.info.trimOffsetLeft || 0);
+  const top = -(t.info.trimOffsetTop || 0);
+  const w = t.info.width;
+  const h = t.info.height;
+  console.log('Figure box: left', left, 'top', top, 'width', w, 'height', h);
+  let side = Math.min(Math.round(w * 0.95), meta.width, meta.height);
+  let x0 = Math.round(left + w * 0.36 - side / 2);
+  let y0 = Math.round(top - side * 0.06);
+  x0 = Math.max(0, Math.min(meta.width - side, x0));
+  y0 = Math.max(0, Math.min(meta.height - side, y0));
+  await sharp(flat).extract({ left: x0, top: y0, width: side, height: side }).resize(600, 600).jpeg({ quality: 88 }).toFile(out);
+  console.log('Saved', out);
+})().catch(e => { console.error('Failed:', e.message); process.exit(1); });
