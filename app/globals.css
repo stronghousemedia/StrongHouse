@@ -125,3 +125,32 @@ footer.sf .sfbottom a.sfportal{color:#6d9bff;text-decoration:none}
 .bg.b{background-position:center 30%}
 .slide.on .bg.a{transform:scale(1.1) translate(-2%,0)}
 .slide.on .bg.b{transform:scale(1.1) translate(2%,0)}
+
+/* ---- Responsive header: logo left, hamburger right ---- */
+.navin{flex-wrap:nowrap}
+.hb{display:none;width:46px;height:46px;border:1px solid rgba(255,255,255,.5);background:transparent;cursor:pointer;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.hb span{display:block;width:22px;height:2px;background:#fff;transition:transform .25s,opacity .2s}
+.hb.x span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hb.x span:nth-child(2){opacity:0}
+.hb.x span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mnav{display:flex;align-items:center;gap:8px 22px}
+.mnav a{color:#fff;font:700 11px var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.mnav a:hover{color:#9db8ff}
+@media(max-width:1000px){
+  .hb{display:flex}
+  .mnav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy);border-top:1px solid #2f5bd6;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 22px;box-shadow:0 12px 24px rgba(0,0,0,.3);max-height:calc(100vh - 70px);overflow-y:auto}
+  .mnav.open{display:flex}
+  .mnav a{padding:16px 4px;border-bottom:1px solid rgba(255,255,255,.14);font-size:13px}
+  .mnav a.mgive{margin-top:16px;border:0;text-align:center;padding:14px}
+}
+/* ---- Phone and tablet touches ---- */
+@media(max-width:700px){
+  .slider{min-height:640px}
+  .slide{padding:40px 16px 84px}
+  .times{display:flex;flex-direction:column;width:100%}
+  .times div{border-right:0;border-bottom:1px solid rgba(255,255,255,.4)}
+  .times div:last-child{border-bottom:0}
+  section.hero{padding:60px 20px}
+  .wrap{padding:40px 16px}
+  .sc p,.hero p{font-size:16px}
+}
