@@ -160,3 +160,16 @@ footer.sf .sfcols .sfsoc{display:flex;align-items:center;gap:12px;margin:0 0 12p
 footer.sf .sfcols .sfsoc svg{flex:0 0 18px;width:18px;height:18px}
 footer.sf .sfcols .sfsoc.off{opacity:1;cursor:default}
 footer.sf .sfcols a.sfsoc:hover{color:#9db8ff}
+
+/* ---- Forms ---- */
+.fform label{display:block;font:700 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:16px 0 6px}
+.fform input,.fform textarea{width:100%;padding:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:15px var(--serif),Georgia,serif}
+.fform textarea{min-height:140px;resize:vertical}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.fmsg{padding:12px 14px;margin-top:14px;font-size:14px}
+.fmsg.err{background:#fde8e8;color:#7f1d1d}
+.btn.big:disabled{opacity:.6}
+/* ---- Leader cards ---- */
+.leader{text-align:center}
+.lphoto{width:120px;height:120px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;margin:0 auto 14px;font:800 32px var(--sans);overflow:hidden}
+.lphoto img{width:100%;height:100%;object-fit:cover}

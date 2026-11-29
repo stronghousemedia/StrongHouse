@@ -3,12 +3,27 @@ import { Poppins, Playfair_Display } from 'next/font/google';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import { site } from '@/lib/content';
+import { base, indexing } from '@/lib/url';
 const sans = Poppins({ subsets: ['latin'], weight: ['400','600','700','800'], variable: '--sans' });
 const serif = Playfair_Display({ subsets: ['latin'], variable: '--serif' });
+const desc = site.name + ', Akpakpava Road, Benin City. ' + site.vision + '.';
 export const metadata = {
-  title: { default: `${site.name} | Benin City`, template: `%s | ${site.name}` },
-  description: `${site.name}, Akpakpava Road, Benin City. ${site.vision}.`,
+  metadataBase: new URL(base),
+  title: { default: site.name + ' | Benin City', template: '%s | ' + site.name },
+  description: desc,
+  openGraph: { siteName: site.name, type: 'website', description: desc },
+  robots: indexing ? undefined : { index: false, follow: false },
+};
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Church', name: site.name, slogan: site.vision, url: base,
+  telephone: site.phone,
+  address: { '@type': 'PostalAddress', streetAddress: 'Akpakpava Road', addressLocality: 'Benin City', addressCountry: 'NG' },
 };
 export default function RootLayout({ children }) {
-  return (<html lang="en"><body className={`${sans.variable} ${serif.variable}`}><Nav /><main>{children}</main><Footer /></body></html>);
+  return (
+    <html lang="en"><body className={sans.variable + ' ' + serif.variable}>
+      <Nav /><main>{children}</main><Footer />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+    </body></html>
+  );
 }
