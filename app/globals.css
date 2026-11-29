@@ -120,3 +120,8 @@ footer.sf .sfsoc{display:flex;align-items:center;gap:10px}
 .sfbottom i{font-style:normal;opacity:.6}
 footer.sf .sfbottom a{color:#fff;text-decoration:underline;text-underline-offset:3px}
 footer.sf .sfbottom a.sfportal{color:#6d9bff;text-decoration:none}
+
+.bg.a{background-position:center 12%}
+.bg.b{background-position:center 30%}
+.slide.on .bg.a{transform:scale(1.1) translate(-2%,0)}
+.slide.on .bg.b{transform:scale(1.1) translate(2%,0)}
