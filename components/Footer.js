@@ -19,7 +19,7 @@ export default function Footer() {
             <div className="sfname">{site.name}</div>
             <div className="sfest">Established {footerInfo.established}</div>
             <p>{site.address}</p>
-            <p>{footerInfo.hours}</p>
+            <p>{footerInfo.hours}</p><p>Enquiries: {site.phones.join(' / ')}</p><p>Enquiries: {site.phones.join(' / ')}</p>
           </div>
           <div><div className="sfh">Explore</div>
             <Link href="/about">About</Link><Link href="/sermons">Sermons</Link><Link href="/articles">Articles</Link><Link href="/resources">Resources</Link><Link href="/gallery">Gallery</Link></div>

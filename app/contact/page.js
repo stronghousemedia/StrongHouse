@@ -8,7 +8,7 @@ export default function Contact() {
     <div className="wrap two"><FormCard type="contact" phone={site.phone} />
       <div style={{ display: 'grid', gap: 20 }}>
         <div className="card"><div className="meta">Address</div><p>{site.address}</p><p><a className="btn b" href={map} target="_blank" rel="noopener">Open in Google Maps</a></p></div>
-        <div className="card"><div className="meta">Phone</div><p>{site.phone}</p></div>
+        <div className="card"><div className="meta">Enquiries</div>{site.phones.map(p => <p key={p}><a href={'tel:' + p}>{p}</a></p>)}</div>
         <div className="card"><div className="meta">Email</div><p>{site.email}</p></div>
         {site.services.map(s => <div className="card" key={s.name}><div className="meta">{s.name}</div><p>{s.time}</p></div>)}
       </div></div></>);
