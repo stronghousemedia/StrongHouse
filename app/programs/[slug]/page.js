@@ -5,17 +5,17 @@ import { programs } from '@/lib/programs';
 import { events } from '@/lib/events';
 export function generateStaticParams() { return programs.map(p => ({ slug: p.slug })); }
 export function generateMetadata({ params }) { const p = programs.find(x => x.slug === params.slug); return { title: p ? p.name : 'Program' }; }
-const longDay = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const fmtDay = at => new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Lagos', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(at));
 export default function Program({ params }) {
   const p = programs.find(x => x.slug === params.slug);
   if (!p) notFound();
   const ev = events.find(e => e.title.toLowerCase() === p.name.toLowerCase());
-  const when = p.freq + (p.month && p.month !== 'Quarterly' ? ' \u00B7 ' + p.month : '');
+  const when = p.freq + (p.month && !['Quarterly', 'Monthly'].includes(p.month) ? ' \u00B7 ' + p.month : '');
   return (<><PageHero tag="Programs" title={p.name}>{when}</PageHero>
     <div className="wrap two">
       <div style={{ display: 'grid', gap: 20 }}>
         <div className="card"><div className="meta">About this gathering</div><p>{p.text}</p></div>
-        {ev && (<div className="card"><div className="meta">Next date</div><h3>{longDay(ev.date)}</h3><p>{ev.time} &middot; {ev.place}</p>
+        {ev && (<div className="card"><div className="meta">Next date</div><h3>{fmtDay(ev.at)}</h3><p>{ev.time} &middot; {ev.place}</p>
           {ev.verse && <blockquote className="nverse" style={{ color: 'var(--mute)' }}>&ldquo;{ev.verse}&rdquo;<cite>{ev.ref}</cite></blockquote>}</div>)}
         <p><Link href="/contact" className="btn b">Plan your visit</Link> <Link href="/schedule" className="btn b" style={{ marginLeft: 8 }}>Back to schedule</Link></p>
       </div>
