@@ -4,7 +4,7 @@ import { site } from '@/lib/content';
 import { programs } from '@/lib/programs';
 import { events } from '@/lib/events';
 export const metadata = { title: 'Schedule and programs' };
-export const revalidate = 3600;
+export const revalidate = 1800;
 const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const groups = [...months, 'Quarterly', ''];
 const label = g => g === '' ? 'Month to be confirmed' : g === 'Quarterly' ? 'Through the year, every 3 months' : g;
@@ -15,28 +15,33 @@ const until = d => {
   const n = Math.round((dt(d) - dt(t)) / 86400000);
   return n <= 0 ? 'Today' : n === 1 ? 'Tomorrow' : 'In ' + n + ' days';
 };
+const stillOn = e => new Date(e.at).getTime() + (e.hours || 4) * 3600000 >= Date.now();
 export default function Schedule() {
-  const today = new Date().toISOString().slice(0, 10);
-  const up = events.filter(e => e.date >= today);
+  const up = events.filter(stillOn);
   const next = up[0];
   const rest = up.slice(1);
   return (<>
     <PageHero tag="Schedule" title="Schedule and programs">Our next gatherings, weekly services and the programs that shape our year.</PageHero>
     <div className="wrap">
       {next ? (
-        <section className="next" aria-label="Next event">
-          <div className="tag">Next event &middot; {until(next.date)}</div>
-          <h2>{next.title}</h2>
-          <p className="nwhen">{longDay(next.date)} &middot; {next.time}</p>
-          <p>{next.place}</p>
-          <p>{next.text}</p>
-          <Link href="/contact" className="btn w">Plan your visit</Link>
+        <section className={'next' + (next.flyer ? ' hasflyer' : '')} aria-label="Next event">
+          <div className="ntext">
+            <div className="tag">Next event &middot; {until(next.date)}</div>
+            <h2>{next.title}</h2>
+            <p className="nwhen">{longDay(next.date)} &middot; {next.time}</p>
+            <p>{next.place}</p>
+            <p>{next.text}</p>
+            {next.verse && <blockquote className="nverse">&ldquo;{next.verse}&rdquo;<cite>{next.ref}</cite></blockquote>}
+            <Link href="/contact" className="btn w">Plan your visit</Link>
+          </div>
+          {next.flyer && <a href={next.flyer} target="_blank" rel="noopener" className="nflyer"><img src={next.flyer} alt={next.title + ' flyer'} /></a>}
         </section>
       ) : <p>More events will be announced soon.</p>}
       {rest.length > 0 && (<>
         <h2 style={{ marginTop: 40 }}>Coming up</h2>
         <div className="grid">{rest.map(e => (
-          <div className="card" key={e.title + e.date}>
+          <div className="card evc" key={e.title + e.date}>
+            {e.flyer && <a href={e.flyer} target="_blank" rel="noopener" className="evflyer"><img src={e.flyer} alt={e.title + ' flyer'} loading="lazy" /></a>}
             <div className="meta">{longDay(e.date)} &middot; {e.time}</div>
             <h3>{e.title}</h3><p>{e.text}</p><p className="meta">{e.place}</p>
           </div>))}</div></>)}
@@ -54,7 +59,7 @@ export default function Schedule() {
             <div className="card pcard" key={p.slug}>
               <div className="plogo"><span>{p.name}</span></div>
               <div className="meta">{p.freq}{p.month && p.month !== 'Quarterly' ? ' \u00B7 ' + p.month : ''}</div>
-              <h3>{p.name}</h3><p>{p.text}</p>
+              <h3><Link href={'/programs/' + p.slug}>{p.name}</Link></h3><p>{p.text}</p>
               <div className="ptags"><span>Gathering</span><span>Benin City</span></div>
             </div>))}</div>
         </section>);

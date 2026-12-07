@@ -9,7 +9,7 @@ export const revalidate = 3600;
 const fmt = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 export default function Home() {
   const today = new Date().toISOString().slice(0, 10);
-  const next = [...events].sort((a, b) => a.date.localeCompare(b.date)).find(e => e.date >= today);
+  const next = events.find(e => new Date(e.at).getTime() + (e.hours || 4) * 3600000 >= Date.now());
   const s = sermons[0];
   return (
     <div className="home">

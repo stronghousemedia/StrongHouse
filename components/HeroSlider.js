@@ -20,7 +20,7 @@ export default function HeroSlider() {
       <div className={'slide' + (i === 0 ? ' on' : '')} aria-hidden={i !== 0}>
         <div className="bg a" style={bg(slides[0].img)} />
         <div className="sc">
-          <div className="tag">Benin City, Nigeria</div>
+          <div className="tag">Isaiah 2:2-3</div>
           <h1>{site.vision}</h1>
           <p>{site.intro}</p>
           <Link href="/contact" className="btn w">Plan your visit</Link>

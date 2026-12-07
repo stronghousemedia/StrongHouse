@@ -219,3 +219,26 @@ footer.sf .sfcols a.sfsoc:hover{color:#9db8ff}
 .next p{color:#dfe5ff;margin:0 0 8px;font-size:17px}
 .next .nwhen{font:700 clamp(15px,3vw,19px) var(--sans);color:#fff}
 .next .btn{margin-top:14px}
+
+.slide .sc .tag{font-size:clamp(12px,2.4vw,16px);letter-spacing:.22em}
+.scrip{border-left:6px solid var(--blue)}
+.scrip blockquote{margin:12px 0 0;font:italic 400 clamp(17px,2.4vw,21px)/1.7 var(--serif),Georgia,serif}
+.scrip cite{display:block;margin-top:14px;font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--blue)}
+.snote{display:block;margin-top:14px;font:400 11px/1.5 var(--sans);color:var(--mute)}
+.sfverse{max-width:900px;font-size:clamp(15px,1.9vw,19px);line-height:1.6}
+.sfnote{display:block;margin-top:12px;font:400 10px/1.5 var(--sans);opacity:.7;font-style:normal}
+
+.next.hasflyer{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+@media(max-width:800px){.next.hasflyer{grid-template-columns:1fr}}
+.nflyer img{width:100%;display:block;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.nverse{margin:16px 0 18px;padding:0;font:italic 400 16px/1.6 var(--serif),Georgia,serif;color:#dfe5ff}
+.nverse cite{display:block;margin-top:6px;font:700 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:#9db8ff}
+.evflyer{display:block;margin:-22px -22px 16px;overflow:hidden}
+.evflyer img{width:100%;display:block}
+.livebar{background:#0040C1;color:#fff;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;padding:10px 16px;font:600 13px var(--sans);text-align:center}
+.livebar .btn{padding:7px 14px;font-size:10px}
+.livebar .dot{width:9px;height:9px;border-radius:50%;background:#ff4d4d;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,77,77,.7)}70%{box-shadow:0 0 0 9px rgba(255,77,77,0)}100%{box-shadow:0 0 0 0 rgba(255,77,77,0)}}
+.fcall{display:none;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;background:#0040C1;color:#fff;align-items:center;gap:8px;padding:13px 18px;border-radius:999px;font:700 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+@media(max-width:700px){.fcall{display:flex}}
+@media(prefers-reduced-motion:reduce){.livebar .dot{animation:none}}

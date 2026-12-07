@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { site, footerInfo } from '@/lib/content';
+import { scripture } from '@/lib/about';
 
 const icons = {
   YouTube: <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>,
@@ -33,7 +34,7 @@ export default function Footer() {
           </div>
         </div>
         <hr className="sfline" />
-        <blockquote className="sfverse">{footerInfo.verse}<cite>{footerInfo.ref}</cite></blockquote>
+        <blockquote className="sfverse">{scripture.text}<cite>{scripture.ref}</cite>{scripture.notice ? <small className="sfnote">{scripture.notice}</small> : null}</blockquote>
         <div className="sfbottom">
           <span>&copy; {year} {site.name}. All rights reserved.</span>
           <i>&middot;</i><Link href="/privacy">Privacy Policy</Link>

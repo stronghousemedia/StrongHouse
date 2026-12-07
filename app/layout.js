@@ -1,6 +1,8 @@
 import './globals.css';
 import { Poppins, Playfair_Display } from 'next/font/google';
 import Nav from '@/components/Nav';
+import LiveBanner from '@/components/LiveBanner';
+import FloatingCall from '@/components/FloatingCall';
 import Footer from '@/components/Footer';
 import { site } from '@/lib/content';
 import { base, indexing } from '@/lib/url';
@@ -22,7 +24,7 @@ const ld = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en"><body className={sans.variable + ' ' + serif.variable}>
-      <a href="#main" className="skip">Skip to content</a><Nav /><main id="main">{children}</main><Footer />
+      <a href="#main" className="skip">Skip to content</a><Nav /><LiveBanner /><main id="main">{children}</main><Footer /><FloatingCall />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
     </body></html>
   );

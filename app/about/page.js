@@ -1,11 +1,12 @@
 import PageHero from '@/components/PageHero';
 import Pastors from '@/components/Pastors';
 import { site, mission, leaders, expect } from '@/lib/content';
-import { vision, missionPoints, passions, declaration, declarationEnd } from '@/lib/about';
+import { vision, missionPoints, passions, declaration, declarationEnd, scripture } from '@/lib/about';
 export const metadata = { title: 'About' };
 export default function About() {
   return (<>
     <PageHero tag="About" title="About StrongHouse">{vision}</PageHero>
+    <div className="wrap"><div className="card scrip"><div className="meta">Our scripture</div><blockquote>{scripture.text}</blockquote><cite>{scripture.ref}</cite>{scripture.notice ? <small className="snote">{scripture.notice}</small> : null}</div></div>
     <div className="wrap"><h2>Who we are</h2><p>{mission}</p></div>
     <div className="wrap" style={{paddingTop:0}}><div className="grid">
       <div className="card"><div className="meta">Vision</div><h3>{vision}</h3></div>
