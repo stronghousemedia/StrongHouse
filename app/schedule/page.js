@@ -29,7 +29,7 @@ export default function Schedule() {
           <div className="card pcard" key={p.slug}>
             <div className="plogo"><span>{p.name}</span></div>
             <div className="meta">{p.freq}{p.month && !named.includes(p.month) ? ' \u00B7 ' + p.month : ''}</div>
-            <h3><Link href={'/programs/' + p.slug}>{p.name}</Link></h3><p>{p.text}</p>
+            <h3><Link href={'/programs/' + p.slug}>{p.name}</Link></h3>{p.note ? <p className="meta">{p.note}</p> : null}<p>{p.text}</p>
             <div className="ptags"><span>Gathering</span><span>Benin City</span></div>
           </div>))}</div>
       </section>);

@@ -15,8 +15,9 @@ export default function Program({ params }) {
     <div className="wrap two">
       <div style={{ display: 'grid', gap: 20 }}>
         <div className="card"><div className="meta">About this gathering</div><p>{p.text}</p></div>
-        {ev && (<div className="card"><div className="meta">Next date</div><h3>{fmtDay(ev.at)}</h3><p>{ev.time} &middot; {ev.place}</p>
-          {ev.verse && <blockquote className="nverse" style={{ color: 'var(--mute)' }}>&ldquo;{ev.verse}&rdquo;<cite>{ev.ref}</cite></blockquote>}</div>)}
+        {ev ? (<div className="card"><div className="meta">Next date</div><h3>{fmtDay(ev.at)}</h3><p>{ev.time} &middot; {ev.place}</p>
+          {ev.verse && <blockquote className="nverse" style={{ color: 'var(--mute)' }}>&ldquo;{ev.verse}&rdquo;<cite>{ev.ref}</cite></blockquote>}</div>)
+          : p.note ? (<div className="card"><div className="meta">Next date</div><h3>{p.note}</h3></div>) : null}
         <p><Link href="/contact" className="btn b">Plan your visit</Link> <Link href="/schedule" className="btn b" style={{ marginLeft: 8 }}>Back to schedule</Link></p>
       </div>
       {ev && ev.flyer ? <a href={ev.flyer} target="_blank" rel="noopener"><img src={ev.flyer} alt={p.name + ' flyer'} style={{ width: '100%', display: 'block' }} /></a>
