@@ -1,24 +1,21 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-function lagos() {
-  const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Lagos', weekday: 'short', hour: 'numeric', hour12: false }).formatToParts(new Date());
-  const get = t => (parts.find(x => x.type === t) || {}).value;
-  return { day: get('weekday'), hour: parseInt(get('hour'), 10) % 24 };
-}
-export default function LiveBanner() {
-  const [msg, setMsg] = useState(null);
+export default function LiveBanner({ items = [] }) {
+  const [e, setE] = useState(null);
+  const [t, setT] = useState(0);
   useEffect(() => {
     const check = () => {
-      const { day, hour } = lagos();
-      if (day === 'Sun' && hour >= 6 && hour < 13) setMsg('Today: Business and Leadership Masterclass 7:00 AM \u00B7 Koinonia Service 8:30 AM');
-      else if (day === 'Thu' && hour >= 12 && hour < 20) setMsg('Today: Wisdom Feast at 5:00 PM');
-      else setMsg(null);
+      const now = Date.now();
+      setT(now);
+      setE(items.find(x => (x.exact ? x.startMs - 3 * 3600000 : x.startMs) <= now && now <= x.endMs) || null);
     };
     check();
-    const t = setInterval(check, 300000);
-    return () => clearInterval(t);
-  }, []);
-  if (!msg) return null;
-  return (<div className="livebar" role="status"><span className="dot" aria-hidden="true" /><span>{msg}</span><Link href="/watch" className="btn w">Watch live</Link></div>);
+    const timer = setInterval(check, 60000);
+    return () => clearInterval(timer);
+  }, [items]);
+  if (!e) return null;
+  const msg = e.sessions ? e.sessions.map(s => s.title + ' ' + s.time).join(' \u00B7 ') : e.title + (e.exact ? ' ' + e.time : '');
+  const started = t >= e.startMs;
+  return (<div className="livebar" role="status"><span className="dot" aria-hidden="true" /><span>{started ? 'Now: ' : 'Today: '}{msg}</span>{e.live ? <Link href="/watch" className="btn w">Watch live</Link> : null}</div>);
 }

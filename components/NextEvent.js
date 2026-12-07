@@ -8,6 +8,12 @@ function pick(items, t) {
   const cur = left.find(e => e.startMs <= t) || left.find(e => e.promoMs && e.startMs - e.promoMs <= t) || left[0] || null;
   return { cur, rest: left.filter(e => e !== cur) };
 }
+function Sessions({ list, t }) {
+  const now = t === null ? null : list.find(s => t >= s.startMs && t < s.endMs);
+  return (<ul className="ses">{list.map(s => (
+    <li key={s.title} className={now === s ? 'now' : ''}><b>{s.time}</b> {s.title}{now === s ? <em>Now</em> : null}</li>
+  ))}</ul>);
+}
 export default function NextEvent({ items, serverNow, variant = 'full', more = 0 }) {
   const [now, setNow] = useState(null);
   useEffect(() => {
@@ -26,7 +32,8 @@ export default function NextEvent({ items, serverNow, variant = 'full', more = 0
       <div className="netext">
         <div className="tag">{started && e.exact ? 'Happening now' : 'Next event'}</div>
         <h2>{e.title}</h2>
-        <p className="nwhen">{e.dayLabel} &middot; {e.time}</p>
+        <p className="nwhen">{e.dayLabel}{e.sessions ? '' : ' \u00B7 ' + e.time}</p>
+        {e.sessions ? <Sessions list={e.sessions} t={now} /> : null}
         <p>{e.place}</p>
         {e.text ? <p>{e.text}</p> : null}
         {e.verse ? <blockquote className="nverse">&ldquo;{e.verse}&rdquo;<cite>{e.ref}</cite></blockquote> : null}
@@ -50,7 +57,9 @@ export default function NextEvent({ items, serverNow, variant = 'full', more = 0
       <div className="grid">{rest.slice(0, more).map(x => (
         <div className="card" key={x.id}>
           {x.flyer ? <img src={x.flyer} alt={x.title + ' flyer'} style={{ width: 'calc(100% + 44px)', margin: '-22px -22px 14px', display: 'block' }} loading="lazy" /> : null}
-          <div className="meta">{x.dayLabel} &middot; {x.time}</div><h3>{x.title}</h3>{x.text ? <p>{x.text}</p> : null}
+          <div className="meta">{x.dayLabel}{x.sessions ? '' : ' \u00B7 ' + x.time}</div><h3>{x.title}</h3>
+          {x.sessions ? <Sessions list={x.sessions} t={null} /> : null}
+          {x.text ? <p>{x.text}</p> : null}
         </div>))}</div></>) : null}
   </>);
 }
