@@ -18,7 +18,7 @@ export default function Footer() {
         <div className="sfcols">
           <div className="sfabout">
             <div className="sfname">{site.name}</div>
-            <div className="sfest">Established {footerInfo.established}</div>
+            {footerInfo.established && !String(footerInfo.established).includes('TODO') ? <div className="sfest">Established {footerInfo.established}</div> : null}
             <p>{site.address}</p>
             <p>{footerInfo.hours}</p><p>Enquiries: {site.phones.join(' / ')}</p><p>Enquiries: {site.phones.join(' / ')}</p>
           </div>
